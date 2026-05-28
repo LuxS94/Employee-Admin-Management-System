@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="it" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title>progetti</title>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="table-responsive" style="overflow-x: auto;">
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">NOME</th>
+            <th scope="col">BUDGET</th>
+            <th scope="col">DATA INIZIO</th>
+            <th scope="col">DATA FINE</th>
+            <th scope="col">CLIENTE</th>
+            <th scope="col">DIPENDENTI</th>
+            <th scope="col">STIPENDIO MEDIO</th>
+            <th scope="col"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p: ${progetti}">
+            <td th:text="${p.id}"></td>
+            <td th:text="${p.nome}"></td>
+            <td th:text="|€ ${p.budget}|"></td>
+            <td th:text="${p.inizio}"></td>
+            <td th:text="${p.fine}"></td>
+            <td th:text="${p.cliente}"></td>
+            <td><span class=" text-secondary"
+                      th:if="${!#lists.isEmpty(p.dipendenti)}"
+                      th:text="'Tot: ' + ${#lists.size(p.dipendenti)}+' : '"></span>
+                <div class="overflow-auto border rounded p-2 " style="max-height: 36px;">
+                    <span class="text-muted" th:if="${#lists.isEmpty(p.dipendenti)}">Nessuno</span>
+                    <p class="mb-1"
+                       th:each="d: ${p.dipendenti}"
+                       th:text="${d.id} + ' ' + ${d.nome} + ' ' + ${d.cognome}">
+                    </p></div>
+            </td>
+            <td th:text="${'€ '+mediaStipendi[p.id]}"></td>
+            <td>
+                <div class="d-flex align-items-center flex-wrap">
+                    <a class="btn btn-danger  ms-2"
+                       onclick="return confirm('Sei sicuro di voler eliminare questo progetto?')"
+                       th:href="@{/deleteP(id=${p.id})}">ELIMINA</a>
+                    <a class="btn btn-primary ms-2" th:href="@{/updateP(id=${p.id})}">MODIFICA</a>
+                    <a class="btn btn-success " th:href="@{/dipendentiProgetto(id=${p.id})}">ASSOCIA/DISSOCIA</a>
+                </div>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="text-center">
+    <a class="btn btn-primary" href="/">HOME</a>
+    <a class="btn btn-warning" href="/insertProgetto">INSERIMENTO</a>
+</div>
+<script crossorigin="anonymous"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

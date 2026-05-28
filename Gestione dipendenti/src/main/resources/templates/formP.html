@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it" xmlns="http://www.w3.org/1999/xhtml"
+>
+<head>
+    <!- Required meta tags -- >
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="text-center">
+    <div th:switch="${mode}"><h3 th:case="${'create'}">Nuovo Progetto</h3>
+        <h3 th:case="${'update'}">Modifica</h3></div>
+</div>
+<div class="text-center ">
+    <div class="container-fluid card border-3 " style="width:500px">
+        <form class="row g-3 needs-validation " method="post" th:action="${mode == 'create'}
+           ? @{/insertProgetto}
+           : @{/modificaP(id=${p.id})}"
+              th:object="${p}">
+            <input th:field="*{id}" type="hidden">
+            <div class="col-md-4">
+                <label class="form-label" for="validationCustom01">Nome</label>
+                <input class="form-control" id="validationCustom01" placeholder="Inserisci il nome" required
+                       th:field="*{nome}"
+                       type="text">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="validationCustom05">Budget</label>
+                <input class="form-control" id="validationCustom05" placeholder="Inserisci il budget" required
+                       step="0.01"
+                       th:field="*{budget}"
+                       type="number">
+            </div>
+            <div class="col-md-4 d-flex justify-content-center align-items-center flex-column mt-3">
+                <label class="mb-3" for="data">Data di inizio</label>
+                <input id="data"
+                       required
+                       th:field="*{inizio}"
+                       type="date"/>
+            </div>
+            <div class="col-md-6 d-flex justify-content-center align-items-center flex-column mt-3">
+                <label class="mb-3" for="dataF">Data di fine</label>
+                <input id="dataF"
+                       required
+                       th:field="*{fine}"
+                       type="date"/>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label" for="validationCustom11">Cliente</label>
+                <input class="form-control" id="validationCustom11" placeholder="Inserisci il cliente" required
+                       th:field="*{cliente}"
+                       type="text">
+            </div>
+            <div class="col-md-12 m-auto d-flex justify-content-center align-items-center flex-column mt-3">
+                <label class="form-label d-block fw-bold">Assegna Dipendenti</label>
+                <div class="overflow-auto border rounded" style="max-height: 150px;">
+                    <ul class="list-group list-group-flush p-0 m-0">
+                        <li class="list-group-item d-flex align-items-center" th:each="d : ${dipendenti}">
+                            <input class="form-check-input ms-1"
+                                   name="dipendentiId"
+                                   th:checked="${p.dipendenti != null and #lists.contains(p.dipendenti, d)}"
+                                   th:id="'dip' + ${d.id}"
+                                   th:value="${d.id}"
+                                   type="checkbox">
+                            <label class="form-check-label stretched-link w-100"
+                                   th:for="'dip' + ${d.id}"
+                                   th:text="${d.nome} + ' ' + ${d.cognome} + ' '+'ID= '+${d.id}">
+                            </label>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div>
+                <button class="btn btn-danger" type="reset">Cancella</button>
+            </div>
+            <div>
+                <button class="btn btn-primary mb-2" type="submit">Invia</button>
+            </div>
+        </form>
+    </div>
+</div>
+<script crossorigin="anonymous"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

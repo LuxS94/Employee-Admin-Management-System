@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta content="width=device-width,initial-scale=1" name="viewport"/>
+    <title>Login</title>
+    <style>
+        :root{
+          --bg:#f6f7fb;
+          --card:#ffffff;
+          --text:#1f2937;
+          --muted:#6b7280;
+          --primary:#2563eb;
+          --primary-hover:#1d4ed8;
+          --success:#16a34a;
+          --danger:#ef4444;
+          --border:#e5e7eb;
+          --ring:#93c5fd;
+          --shadow: 0 10px 20px rgba(0,0,0,.06), 0 6px 6px rgba(0,0,0,.05);
+          --radius: 16px;
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        body{
+          margin:0;
+          font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;
+          color:var(--text);
+          background: radial-gradient(1200px 600px at 70% -10%, #e8f0ff 0%, transparent 60%), var(--bg);
+          display:flex; align-items:center; justify-content:center;
+          padding:32px 16px;
+        }
+        .card{
+          background:var(--card);
+          width:100%; max-width:420px;
+          border:1px solid var(--border);
+          border-radius:var(--radius);
+          box-shadow:var(--shadow);
+          overflow:hidden;
+        }
+        .card-header{
+          padding:24px 28px;
+          border-bottom:1px solid var(--border);
+          background:linear-gradient(180deg,#fff 0%,#fafbff 100%);
+        }
+        h1{margin:0; font-size:1.5rem; letter-spacing:.2px}
+        .subtitle{margin-top:6px; color:var(--muted); font-size:.95rem}
+
+        .card-body{padding:24px 28px 28px}
+
+
+
+        form{display:grid; gap:12px; margin-top:8px}
+        label{display:flex; flex-direction:column; gap:6px; font-size:.92rem}
+        input{
+          width:100%; padding:10px 12px; font:inherit; background:#fff;
+          border:1px solid var(--border); border-radius:10px;
+          transition:box-shadow .15s ease, border-color .15s ease;
+        }
+        input:focus{
+          outline:none; border-color:var(--ring);
+          box-shadow:0 0 0 4px rgba(147,197,253,.35);
+        }
+
+        .password-row{ position:relative; }
+        .toggle-pass{
+          position:absolute; right:10px; top:50%; transform:translateY(-50%);
+          border:none; background:transparent; cursor:pointer;
+          font-size:.9rem; color:var(--muted); padding:4px 6px;
+        }
+         .alert{
+      display:flex; align-items:flex-start; gap:10px;
+      padding:10px 12px; border-radius:10px; margin-bottom:12px;
+      border:1px solid var(--border); background:#fff; font-size:.95rem;
+    }
+    .alert-success{ border-color:#b7e3c2; background:#ecfdf3; color:#065f46 }
+    .alert-danger{ border-color:#fecaca; background:#fef2f2; color:#991b1b }
+    .alert-info{ border-color:#c7d2fe; background:#eef2ff; color:#312e81 }
+
+        .actions{display:flex; gap:10px; justify-content:flex-end; margin-top:6px}
+        .btn{
+          display:inline-flex; align-items:center; justify-content:center;
+          padding:10px 16px; border-radius:10px; border:1px solid var(--border);
+          background:#fff; color:var(--text); font-weight:600; text-decoration:none;
+          transition:transform .02s ease, box-shadow .15s ease, background .15s ease;
+        }
+        .btn:hover{ box-shadow:var(--shadow) }
+        .btn:active{ transform:translateY(1px) }
+        .btn-primary{ background:var(--primary); color:#fff; border-color:transparent }
+        .btn-primary:hover{ background:var(--primary-hover) }
+
+        .helper{ margin-top:10px; text-align:center; color:var(--muted); font-size:.9rem }
+        .helper a{ color:var(--primary); text-decoration:none }
+        .helper a:hover{ text-decoration:underline }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <h1>Login</h1>
+        <div class="subtitle">Login to continue.</div>
+    </div>
+
+    <div class="card-body">
+        <!-- Messaggio di errore credenziali -->
+        <div class="alert alert-danger" th:if="${param.error}">
+            Credenziali non valide.
+        </div>
+
+        <!-- Form di Login -->
+        <form autocomplete="on" method="post" th:action="@{/login}">
+            <label>
+                Email
+                <input name="email" placeholder="name@example.com" required type="email"/>
+            </label>
+
+            <!-- Struttura password semplificata senza sovrapposizioni -->
+            <label>
+                Password
+                <input id="password" name="password" placeholder="••••••••" required type="password"/>
+            </label>
+
+            <div class="actions">
+                <button class="btn btn-primary" type="submit">Login</button>
+            </div>
+        </form> <!-- Il form si chiude tassativamente QUI -->
+
+        <!-- Separatore visivo e strutturale per evitare conflitti di click -->
+        <hr style="border: 0; border-top: 1px solid var(--border); margin: 20px 0;"/>
+
+        <div class="helper">
+            Non hai un account? <a th:href="@{/registerV}">Registrati</a>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

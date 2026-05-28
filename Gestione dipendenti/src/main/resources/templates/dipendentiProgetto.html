@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h2 th:text="'Progetto: ' + ${p.nome}"></h2>
+    <form method="post"
+          th:action="@{/salvaDipendentiProgetto(id=${p.id})}">
+        <input name="id"
+               th:value="${p.id}"
+               type="hidden">
+        <div class="list-group">
+            <div class="list-group-item"
+                 th:each="d : ${dipendenti}">
+                <input class="form-check-input me-2"
+                       name="dipendentiId"
+                       th:checked="${p.dipendenti.contains(d)}"
+                       th:value="${d.id}"
+                       type="checkbox">
+                <span th:text="${d.nome + ' ' + d.cognome}"></span>
+            </div>
+        </div>
+        <button class="btn btn-primary mt-3"
+                type="submit">
+            SALVA
+        </button>
+    </form>
+</div>
+<script crossorigin="anonymous"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

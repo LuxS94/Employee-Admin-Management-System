@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="it" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="|Employee #${currentId}|">Employee</title>
+    <meta content="width=device-width, initial-scale=1" name="viewport"/>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+
+</head>
+<body>
+<div class="text-center">
+    <h1>Dipendente</h1>
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">NOME</th>
+            <th scope="col">COGNOME</th>
+            <th scope="col">CODICE FISCALE</th>
+            <th scope="col">DATA DI NASCITA</th>
+            <th scope="col">STIPENDIO</th>
+            <th scope="col">DATA DI ASSUNZIONE</th>
+            <th scope="col">RUOLO</th>
+            <th scope="col">USERNAME</th>
+            <th scope="col">EMAIL</th>
+            <!--            <th scope="col">PASSWORD</th>-->
+            <th scope="col">PERMESSO</th>
+            <th scope="col">PROGETTI</th>
+        </tr>
+        </thead>
+        <tbody>
+        <td th:text="${item?.id}"></td>
+        <td th:text="${item?.nome}"></td>
+        <td th:text="${item?.cognome}"></td>
+        <td th:text="${item?.cf}"></td>
+        <td th:text="${item?.nascita}"></td>
+        <td th:text="${item?.stipendio}"></td>
+        <td th:text="${item?.assunzione}"></td>
+        <td th:text="${item?.ruolo}"></td>
+        <td th:text="${item?.user.username}"></td>
+        <td th:text="${item?.user.email}"></td>
+        <!--        <td th:text="${item?.user.password}"></td>-->
+        <td th:text="${item?.user?.permission?.type} ?: 'Nessun Utente/Ruolo'">Ruolo</td>
+        <td>
+            <div class="overflow-auto border rounded p-2" style="max-height: 80px;">
+        <span class="text-muted"
+              th:if="${#lists.isEmpty(item.progetti)}">
+            Nessun progetto
+        </span>
+                <p class="mb-1"
+                   th:each="p : ${item.progetti}"
+                   th:text="${p.id} + '  ' + ${p.nome}">
+                </p>
+            </div>
+        </td>
+
+        </tbody>
+    </table>
+    <div class="d-flex justify-content-center">
+        <form method="post" th:action="@{/logout}">
+            <button class="btn btn-sm btn-danger" type="submit">ESCI / LOGOUT</button>
+
+        </form>
+        <form th:action="@{/user/editprofile}">
+            <button class="btn btn-sm btn-primary" type="submit">MODIFICA</button>
+
+        </form>
+    </div>
+
+
+</div>
+<script crossorigin="anonymous"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

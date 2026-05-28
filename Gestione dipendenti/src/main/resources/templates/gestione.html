@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="it" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <!- Required meta tags -- >
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1" name="viewport">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-body-tertiary mb-4">
+    <div class="container-fluid">
+        <form class="d-flex"
+              method="get"
+              th:action="@{/gestione}"><input class="form-control me-2"
+                                              name="stipendio"
+                                              placeholder="Ricerca per stipendio"
+                                              type="number">
+            <input class="form-control me-2"
+                   name="age"
+                   placeholder="Età minima"
+                   type="number">
+            <select class="form-select me-2" name="ruolo">
+                <option value="">Ruolo</option>
+                <option value="PROGRAMMATORE">Programmatore</option>
+                <option value="PROJECT_MANAGER">Project manager</option>
+                <option value="TEAM_LEADER">Team leader</option>
+                <option value="TOP_MANAGER">Top manager</option>
+            </select>
+            <button class="btn btn-outline-primary" type="submit">CERCA</button>
+        </form>
+    </div>
+</nav>
+<div class="table-responsive" style="overflow-x: auto;">
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">NOME</th>
+            <th scope="col">COGNOME</th>
+            <th scope="col">CODICE FISCALE</th>
+            <th scope="col">DATA DI NASCITA</th>
+            <th scope="col">STIPENDIO</th>
+            <th scope="col">DATA DI ASSUNZIONE</th>
+            <th scope="col">RUOLO</th>
+            <th scope="col">USERNAME</th>
+            <th scope="col">EMAIL</th>
+            <th scope="col">PASSWORD</th>
+            <th scope="col">PERMESSO</th>
+            <th scope="col">PROGETTI</th>
+            <th scope="col"></th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="d: ${items}">
+            <td th:text="${d.id}"></td>
+            <td th:text="${d.nome}"></td>
+            <td th:text="${d.cognome}"></td>
+            <td th:text="${d.cf}"></td>
+            <td th:text="${d.nascita}"></td>
+            <td th:text="${d.stipendio}"></td>
+            <td th:text="${d.assunzione}"></td>
+            <td th:text="${d.ruolo}"></td>
+            <td th:text="${d.user.username}"></td>
+            <td th:text="${d.user.email}"></td>
+            <td th:text="${d.user.password}"></td>
+            <td th:text="${d.user.permission.type}"></td>
+            <td th:text="${progetti.get(d.id) == 0} ? 'Nessun progetto assegnato' :${progetti.get(d.id)}"></td>
+            <td>
+                <a class="btn btn-danger mb-2" onclick="return confirm('Sei sicuro di voler eliminare questo utente?')"
+                   th:href="@{/delete(id=${d.id})}">ELIMINA</a>
+                <a class="btn btn-primary" th:href="@{/update(id=${d.id})}">MODIFICA</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+<div class="text-center">
+    <a class="btn btn-primary" href="/">HOME</a>
+    <a class="btn btn-warning" href="/registerV">INSERIMENTO</a>
+</div>
+<script crossorigin="anonymous"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
